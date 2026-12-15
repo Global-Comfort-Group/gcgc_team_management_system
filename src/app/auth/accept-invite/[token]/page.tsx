@@ -254,7 +254,7 @@ export default function AcceptInvitePage() {
                       className="pl-9 pr-9"
                       value={form.password}
                       onChange={handleChange('password')}
-                      autoComplete="new-password"
+                      autoComplete="off"
                       required
                       minLength={6}
                     />
@@ -278,7 +278,7 @@ export default function AcceptInvitePage() {
                       className="pl-9"
                       value={form.confirmPassword}
                       onChange={handleChange('confirmPassword')}
-                      autoComplete="new-password"
+                      autoComplete="off"
                       required
                       minLength={6}
                     />

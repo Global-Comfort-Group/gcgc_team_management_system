@@ -673,6 +673,7 @@ export default function UserProfilePage() {
                     <Input
                       id="currentPassword"
                       type={showCurrentPassword ? 'text' : 'password'}
+                      autoComplete="off"
                       value={passwordForm.currentPassword}
                       onChange={(e) => setPasswordForm(prev => ({ ...prev, currentPassword: e.target.value }))}
                       placeholder="Enter current password"
@@ -694,6 +695,7 @@ export default function UserProfilePage() {
                     <Input
                       id="newPassword"
                       type={showNewPassword ? 'text' : 'password'}
+                      autoComplete="off"
                       value={passwordForm.newPassword}
                       onChange={(e) => setPasswordForm(prev => ({ ...prev, newPassword: e.target.value }))}
                       placeholder="Enter new password"
@@ -716,6 +718,7 @@ export default function UserProfilePage() {
                     <Input
                       id="confirmPassword"
                       type={showConfirmPassword ? 'text' : 'password'}
+                      autoComplete="off"
                       value={passwordForm.confirmPassword}
                       onChange={(e) => setPasswordForm(prev => ({ ...prev, confirmPassword: e.target.value }))}
                       placeholder="Confirm new password"

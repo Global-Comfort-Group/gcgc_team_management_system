@@ -302,6 +302,7 @@ export default function AdminsPage() {
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="off"
                     value={newAdmin.password}
                     onChange={(e) => setNewAdmin(prev => ({ ...prev, password: e.target.value }))}
                     placeholder="Enter password (min 6 characters)"
@@ -324,6 +325,7 @@ export default function AdminsPage() {
                   <Input
                     id="confirmPassword"
                     type={showConfirmPassword ? "text" : "password"}
+                    autoComplete="off"
                     value={newAdmin.confirmPassword}
                     onChange={(e) => setNewAdmin(prev => ({ ...prev, confirmPassword: e.target.value }))}
                     placeholder="Confirm password"
@@ -613,6 +615,7 @@ export default function AdminsPage() {
                 <Input
                   id="edit-password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="off"
                   value={newAdmin.password}
                   onChange={(e) => setNewAdmin(prev => ({ ...prev, password: e.target.value }))}
                   placeholder="Enter new password"
@@ -636,6 +639,7 @@ export default function AdminsPage() {
                   <Input
                     id="edit-confirmPassword"
                     type={showConfirmPassword ? "text" : "password"}
+                    autoComplete="off"
                     value={newAdmin.confirmPassword}
                     onChange={(e) => setNewAdmin(prev => ({ ...prev, confirmPassword: e.target.value }))}
                     placeholder="Confirm new password"

@@ -934,6 +934,7 @@ export function RegistrationForm() {
                 <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="off"
                   value={formData.password}
                   onChange={(e) => handleInputChange('password', e.target.value)}
                   onBlur={() => handleBlur('password')}
@@ -962,6 +963,7 @@ export function RegistrationForm() {
                 <Input
                   id="confirmPassword"
                   type={showConfirmPassword ? 'text' : 'password'}
+                  autoComplete="off"
                   value={confirmPassword}
                   onChange={(e) => {
                     setConfirmPassword(e.target.value)

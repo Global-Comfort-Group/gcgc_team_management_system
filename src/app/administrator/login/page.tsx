@@ -85,6 +85,7 @@ export default function AdminLoginPage() {
               <Input
                 id="password"
                 type="password"
+                autoComplete="off"
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
