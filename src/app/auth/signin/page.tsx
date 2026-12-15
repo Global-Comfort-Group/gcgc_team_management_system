@@ -283,7 +283,7 @@ function SignInForm() {
                   id="password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
+                  autoComplete="off"
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value)

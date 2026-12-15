@@ -834,6 +834,7 @@ export default function AdminUsersPage() {
                 <Input
                   id="password"
                   type="password"
+                  autoComplete="off"
                   value={newUser.password}
                   onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
                   placeholder="Enter password"

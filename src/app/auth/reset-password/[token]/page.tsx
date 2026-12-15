@@ -156,7 +156,7 @@ export default function ResetPasswordPage() {
                   className="pl-9 pr-9"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
-                  autoComplete="new-password"
+                  autoComplete="off"
                   required
                   minLength={6}
                 />
@@ -183,7 +183,7 @@ export default function ResetPasswordPage() {
                   className="pl-9 pr-9"
                   value={confirm}
                   onChange={e => setConfirm(e.target.value)}
-                  autoComplete="new-password"
+                  autoComplete="off"
                   required
                   minLength={6}
                 />
