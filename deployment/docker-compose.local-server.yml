@@ -30,7 +30,10 @@ services:
     volumes:
       - ./public/uploads:/app/public/uploads:Z
     ports:
-      - "3000:3000"
+      # This VM only. Users reach the app through Caddy at
+      # https://tms.hotelsogo.com; the VM's own health check and update.sh
+      # still use http://127.0.0.1:3000.
+      - "127.0.0.1:3000:3000"
 
   caddy:
     image: docker.io/library/caddy:2

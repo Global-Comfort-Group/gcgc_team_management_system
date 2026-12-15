@@ -2,54 +2,40 @@
 #
 # APPLY BY: copying to /opt/gcgc-tms/Caddyfile, then
 #   sudo podman restart gcgc-tms_caddy_1
-# Not applied yet — it needs someone on the GCGC network.
 #
-# ── The problem this fixes ─────────────────────────────────────────────────
-# The current Caddyfile serves ONLY the hostname `tms.local`:
+# ── HTTPS only (Dec 2026) ──────────────────────────────────────────────────
+# TMS has one address: https://tms.hotelsogo.com, with a Let's Encrypt
+# certificate Caddy renews by itself. Every plain-HTTP request, by either name
+# or the bare IP, is forwarded there. The app's own port 3000 is published to
+# this VM only; see docker-compose.local-server.yml.
 #
-#   { auto_https disable_redirects }
-#   tms.local { tls internal; reverse_proxy app:3000 }
-#
-# Caddy therefore listens on 443 only, and answers only to that SNI/Host. So:
-#   http://10.100.100.86/       -> nothing listening on :80        (connection fails)
-#   https://10.100.100.86/      -> no matching site for the IP     (connection fails)
-#   https://tms.local/          -> WORKS, but `tms.local` is NXDOMAIN on the
-#                                  network, so nobody can actually use it
-#
-# The only usable address is http://10.100.100.86:3000, published directly by
-# the app container. That is why users must remember a port number, and it is
-# the reachability half of the "TMS can only be used on the GCGC network"
-# report — the other half is the LAN itself, which is not a Caddy problem.
-#
-# ── What this changes ──────────────────────────────────────────────────────
-# Adds a catch-all HTTP site so the bare IP works on port 80. `http://` on a
-# site address tells Caddy to serve plain HTTP and not attempt a certificate —
-# essential here, because a publicly-trusted cert cannot be issued for a private
-# IP, and that is exactly why bare-IP HTTPS fails today.
-#
-# `tms.local` is kept unchanged, so the moment an internal DNS record (or the
-# tms.hotelsogo.com decision) exists, HTTPS works with no further edits.
-#
-# Port 3000 stays published by the app container regardless, so the current
-# address keeps working and this change cannot cut anyone off.
+# Certificate renewal is unaffected: Caddy answers Let's Encrypt's HTTP check
+# before any site below sees the request, and falls back to its TLS check on 443.
 
 {
+	# Caddy's built-in redirects stay off: the catch-all `http://` site below
+	# does the forwarding, to the one public address, for every name and the IP.
 	auto_https disable_redirects
 }
 
-# Named host — already works, waiting on DNS.
+# The one address staff use.
+tms.hotelsogo.com {
+	# HSTS: after one visit, browsers go straight to HTTPS for a year (the year
+	# restarts on every visit). This host only, not the rest of hotelsogo.com.
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy app:3000
+}
+
+# Internal name with Caddy's own certificate. Nothing resolves it today; kept
+# so it keeps working if an internal DNS record is ever added.
 tms.local {
 	tls internal
 	reverse_proxy app:3000
 }
 
-# Catch-all over plain HTTP: makes http://10.100.100.86/ work without DNS and
-# without a port. `http://` prevents Caddy trying to get a certificate for it.
+# Catch-all over plain HTTP (the bare IP, either name): forward to HTTPS.
+# `http://` stops Caddy trying to get a certificate for the IP, which no public
+# authority would issue.
 http:// {
-	reverse_proxy app:3000
-}
-
-# Public hostname. Caddy obtains and auto-renews a real Lets Encrypt cert.
-tms.hotelsogo.com {
-	reverse_proxy app:3000
+	redir https://tms.hotelsogo.com{uri} permanent
 }
